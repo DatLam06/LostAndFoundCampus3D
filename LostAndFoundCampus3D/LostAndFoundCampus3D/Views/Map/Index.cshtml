@@ -1,0 +1,61 @@
+﻿@{
+    ViewData["Title"] = "Bản đồ 3D Khuôn viên HUIT";
+}
+
+<link rel="stylesheet" href="~/css/map3d.css" asp-append-version="true" />
+
+<div class="map-wrapper">
+    <!-- Khung Canvas 3D -->
+    <div id="campus-canvas-container"></div>
+
+    <!-- Thanh trạng thái chế độ xem bên trong (ẩn mặc định) -->
+    <div id="interior-bar" class="map-hud shadow-sm d-none" style="top: 14px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px;">
+        <button id="btn-back-exterior" class="btn btn-dark btn-sm">← Quay lại toàn cảnh</button>
+        <span id="interior-title" class="fw-bold small text-primary">Đang xem bên trong</span>
+    </div>
+
+    <!-- Bảng chú thích góc trên trái -->
+    <div class="map-hud map-legend shadow-sm">
+        <h6 class="mb-2 fw-bold">Bản đồ 3D HUIT</h6>
+        <div class="small text-muted mb-2">
+            • Kéo chuột trái: Xoay 360°<br />
+            • Cuộn chuột: Phóng to / Thu nhỏ<br />
+            • Click tầng → Chọn hoặc xem phòng học
+        </div>
+        <div class="d-flex gap-3 small fw-semibold">
+            <span><span class="dot dot-lost"></span> Đồ mất (LOST)</span>
+            <span><span class="dot dot-found"></span> Nhặt được (FOUND)</span>
+        </div>
+    </div>
+
+    <!-- Bảng hiển thị tọa độ & thông tin ghim góc trên phải -->
+    <div class="map-hud map-info-panel shadow-sm" id="info-panel">
+        <h6 class="fw-bold mb-2" id="panel-title">Chưa chọn vị trí</h6>
+        <div id="panel-content" class="small text-secondary">
+            Click vào bất kỳ tầng nào của tòa nhà để lấy tọa độ hoặc xem sơ đồ phòng học bên trong.
+        </div>
+
+        <div id="selected-coords-box" class="mt-2 d-none">
+            <div class="p-2 bg-light rounded border small mb-2">
+                <div><strong>Tòa nhà:</strong> <span id="out-building">-</span></div>
+                <div><strong>Vị trí:</strong> <span id="out-floor">-</span></div>
+                <div>
+                    <strong>Tọa độ:</strong>
+                    X: <span id="out-x">0</span> |
+                    Y: <span id="out-y">0</span> |
+                    Z: <span id="out-z">0</span>
+                </div>
+            </div>
+            <button id="btn-enter-floor" class="btn btn-outline-primary btn-sm w-100 mb-2">
+                🔍 Xem phòng học tầng này
+            </button>
+            <a id="btn-create-item" href="#" class="btn btn-primary btn-sm w-100">
+                + Đăng bài tại vị trí này
+            </a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script type="module" src="~/js/campus3d.js" asp-append-version="true"></script>
+}
