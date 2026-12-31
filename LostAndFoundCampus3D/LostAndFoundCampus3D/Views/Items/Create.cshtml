@@ -1,0 +1,101 @@
+﻿@model LostAndFoundCampus3D.Models.LostFoundItem
+@{
+    ViewData["Title"] = "Đăng tin mới";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-primary text-white py-3">
+                <h4 class="mb-0"><i class="bi bi-plus-circle"></i> Đăng tin báo mất / nhặt được đồ</h4>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Create" method="post">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Loại tin</label>
+                            <select asp-for="Type" class="form-select" required>
+                                <option value="LOST">Tôi bị mất đồ (LOST)</option>
+                                <option value="FOUND">Tôi nhặt được đồ (FOUND)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Danh mục</label>
+                            <select asp-for="Category" class="form-select" required>
+                                <option value="Thiết bị điện tử">Thiết bị điện tử</option>
+                                <option value="Giấy tờ / Thẻ SV">Giấy tờ / Thẻ SV</option>
+                                <option value="Ví / Túi xách">Ví / Túi xách</option>
+                                <option value="Chìa khóa">Chìa khóa</option>
+                                <option value="Khác">Khác</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Tiêu đề món đồ</label>
+                            <input asp-for="Title" class="form-control" placeholder="VD: Bóp da màu đen, Tai nghe AirPods Pro..." required />
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Mô tả chi tiết</label>
+                            <textarea asp-for="Description" class="form-control" rows="3" placeholder="Màu sắc, thời gian, đặc điểm chung (tránh tiết lộ chi tiết bí mật)..." required></textarea>
+                        </div>
+
+                        <!-- Khu vực vị trí & tọa độ 3D -->
+                        <div class="col-12">
+                            <div class="p-3 bg-light rounded border">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="fw-semibold text-primary"><i class="bi bi-geo-alt-fill"></i> Vị trí trên bản đồ 3D</span>
+                                    <a asp-controller="Map" asp-action="Index" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-map"></i> Chọn lại trên Bản đồ 3D
+                                    </a>
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-md-6">
+                                        <label class="form-label small">Tòa nhà</label>
+                                        <input asp-for="Building" class="form-control form-control-sm" placeholder="VD: Tòa A, Tòa F" required />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small">Tầng</label>
+                                        <input asp-for="Floor" type="number" class="form-control form-control-sm" required />
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label small">PosX</label>
+                                        <input asp-for="PosX" type="number" step="any" class="form-control form-control-sm" readonly />
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label small">PosY</label>
+                                        <input asp-for="PosY" type="number" step="any" class="form-control form-control-sm" readonly />
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label small">PosZ</label>
+                                        <input asp-for="PosZ" type="number" step="any" class="form-control form-control-sm" readonly />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Câu hỏi bí mật để xác minh -->
+                        <div class="col-12">
+                            <div class="p-3 bg-warning-subtle rounded border border-warning">
+                                <h6 class="fw-bold mb-2"><i class="bi bi-shield-lock-fill"></i> Câu hỏi xác minh chính chủ</h6>
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold">Câu hỏi bí mật</label>
+                                    <input asp-for="SecretQuestion" class="form-control" placeholder="VD: Hình nền điện thoại là gì? / Bên trong ví có thẻ ngân hàng nào?" required />
+                                </div>
+                                <div>
+                                    <label class="form-label small fw-semibold">Đáp án bí mật</label>
+                                    <input type="text" name="secretAnswer" class="form-control" placeholder="Nhập đáp án ngắn gọn..." required />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+                        <button type="submit" class="btn btn-primary px-4">Đăng bài</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

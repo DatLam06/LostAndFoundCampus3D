@@ -1,0 +1,89 @@
+﻿@model IEnumerable<LostAndFoundCampus3D.Models.LostFoundItem>
+@{
+    ViewData["Title"] = "Danh sách đồ thất lạc";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0"><i class="bi bi-box-seam text-primary"></i> Danh sách đồ thất lạc</h2>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i> Đăng tin mới
+    </a>
+</div>
+
+<!-- Thanh tìm kiếm & bộ lọc -->
+<form method="get" class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+        <div class="row g-2">
+            <div class="col-md-4">
+                <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Tìm theo tên hoặc mô tả..." />
+            </div>
+            <div class="col-md-2">
+                <select name="type" class="form-select">
+                    <option value="">-- Loại tin --</option>
+                    <option value="LOST" selected="@(ViewBag.Type == "LOST")">Báo mất (LOST)</option>
+                    <option value="FOUND" selected="@(ViewBag.Type == "FOUND")">Nhặt được (FOUND)</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <select name="category" class="form-select">
+                    <option value="">-- Danh mục --</option>
+                    <option value="Thiết bị điện tử" selected="@(ViewBag.Category == "Thiết bị điện tử")">Thiết bị điện tử</option>
+                    <option value="Giấy tờ / Thẻ SV" selected="@(ViewBag.Category == "Giấy tờ / Thẻ SV")">Giấy tờ / Thẻ SV</option>
+                    <option value="Ví / Túi xách" selected="@(ViewBag.Category == "Ví / Túi xách")">Ví / Túi xách</option>
+                    <option value="Chìa khóa" selected="@(ViewBag.Category == "Chìa khóa")">Chìa khóa</option>
+                    <option value="Khác" selected="@(ViewBag.Category == "Khác")">Khác</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <input type="text" name="building" value="@ViewBag.Building" class="form-control" placeholder="Tòa nhà (VD: A, B, F)..." />
+            </div>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-dark"><i class="bi bi-search"></i> Lọc</button>
+            </div>
+        </div>
+    </div>
+</form>
+
+<!-- Danh sách Card -->
+@if (!Model.Any())
+{
+    <div class="text-center py-5 bg-white rounded shadow-sm">
+        <i class="bi bi-inbox fs-1 text-muted"></i>
+        <p class="text-muted mt-2">Chưa có món đồ nào phù hợp với bộ lọc.</p>
+    </div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0">
+                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                    {
+                        <img src="@item.ImageUrl" class="card-img-top" alt="@item.Title" style="height: 180px; object-fit: cover;" />
+                    }
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <span class="badge @(item.Type == "LOST" ? "bg-danger" : "bg-success")">
+                                @(item.Type == "LOST" ? "TÌM ĐỒ MẤT" : "NHẶT ĐƯỢC")
+                            </span>
+                            <small class="text-muted">@item.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy")</small>
+                        </div>
+                        <h5 class="card-title fw-bold">@item.Title</h5>
+                        <p class="card-text text-muted small text-truncate">@item.Description</p>
+                        <div class="small text-secondary">
+                            <div><i class="bi bi-tag"></i> @item.Category</div>
+                            <div><i class="bi bi-building"></i> Tòa @item.Building - Tầng @item.Floor</div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white border-0 pt-0">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm w-100">
+                            Xem chi tiết
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
