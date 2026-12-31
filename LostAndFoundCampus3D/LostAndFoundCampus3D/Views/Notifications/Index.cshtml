@@ -1,0 +1,52 @@
+﻿@model IEnumerable<LostAndFoundCampus3D.Models.Notification>
+@{
+    ViewData["Title"] = "Thông báo khớp đồ";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0"><i class="bi bi-bell-fill text-primary"></i> Thông báo khớp đồ</h2>
+    @if (Model.Any(n => !n.IsRead))
+    {
+        <form asp-action="MarkAllRead" method="post">
+            <button type="submit" class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-check2-all"></i> Đánh dấu đã đọc tất cả
+            </button>
+        </form>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="text-center py-5 bg-white rounded shadow-sm">
+        <i class="bi bi-bell-slash fs-1 text-muted"></i>
+        <p class="text-muted mt-2 mb-0">Bạn chưa có thông báo khớp đồ nào.</p>
+    </div>
+}
+else
+{
+    <div class="list-group shadow-sm">
+        @foreach (var noti in Model)
+        {
+            <div class="list-group-item list-group-item-action p-3 @(noti.IsRead ? "bg-white" : "bg-primary-subtle border-start border-primary border-4")">
+                <div class="d-flex justify-content-between align-items-start gap-3">
+                    <div>
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            @if (!noti.IsRead)
+                            {
+                                <span class="badge bg-primary">Mới</span>
+                            }
+                            <span class="badge bg-success">Độ khớp: @Math.Round(noti.MatchScore, 1)%</span>
+                            <small class="text-muted">@noti.CreatedAt.ToLocalTime().ToString("HH:mm dd/MM/yyyy")</small>
+                        </div>
+                        <p class="mb-0 fw-semibold">@noti.Message</p>
+                    </div>
+                    <form asp-action="MarkAsRead" asp-route-id="@noti.Id" asp-route-redirectItemId="@noti.MatchedItemId" method="post">
+                        <button type="submit" class="btn btn-sm btn-primary text-nowrap">
+                            Xem món đồ <i class="bi bi-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+}

@@ -1,8 +1,93 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model IEnumerable<LostAndFoundCampus3D.Models.LostFoundItem>
+@{
+    ViewData["Title"] = "Trang chủ";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<!-- Hero Banner -->
+<div class="p-5 mb-4 bg-primary text-white rounded-4 shadow-sm">
+    <div class="container-fluid py-3">
+        <h1 class="display-5 fw-bold"><i class="bi bi-geo-alt-fill text-warning"></i> Lost & Found Campus 3D</h1>
+        <p class="col-md-8 fs-5 mt-3">
+            Hệ thống tìm kiếm và trao trả đồ thất lạc trực quan trên bản đồ 3D khuôn viên HUIT.
+            Định vị chính xác từng tòa nhà, tự động khớp đồ và xác minh chính chủ an toàn.
+        </p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+            <a asp-controller="Map" asp-action="Index" class="btn btn-warning btn-lg fw-bold px-4">
+                <i class="bi bi-map-fill"></i> Mở Bản đồ 3D
+            </a>
+            <a asp-controller="Items" asp-action="Create" class="btn btn-outline-light btn-lg px-4">
+                <i class="bi bi-plus-circle"></i> Báo mất / Nhặt được đồ
+            </a>
+        </div>
+    </div>
 </div>
+
+<!-- Thống kê nhanh -->
+<div class="row g-3 mb-5 text-center">
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm h-100 py-3">
+            <div class="card-body">
+                <div class="fs-2 fw-bold text-danger">@ViewBag.TotalLost</div>
+                <div class="text-muted small">Đồ đang tìm (LOST)</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm h-100 py-3">
+            <div class="card-body">
+                <div class="fs-2 fw-bold text-success">@ViewBag.TotalFound</div>
+                <div class="text-muted small">Đồ nhặt được (FOUND)</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm h-100 py-3">
+            <div class="card-body">
+                <div class="fs-2 fw-bold text-primary">@ViewBag.TotalResolved</div>
+                <div class="text-muted small">Đã hoàn trả thành công</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm h-100 py-3">
+            <div class="card-body">
+                <div class="fs-2 fw-bold text-warning">@ViewBag.TotalUsers</div>
+                <div class="text-muted small">Sinh viên tham gia</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tin đăng gần đây -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold mb-0">Tin đăng mới nhất</h4>
+    <a asp-controller="Items" asp-action="Index" class="text-decoration-none">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-light border text-center text-muted">Chưa có tin đăng nào.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <span class="badge @(item.Type == "LOST" ? "bg-danger" : "bg-success") mb-2">
+                            @(item.Type == "LOST" ? "TÌM ĐỒ MẤT" : "NHẶT ĐƯỢC")
+                        </span>
+                        <h5 class="card-title fw-bold">@item.Title</h5>
+                        <p class="card-text text-muted small text-truncate">@item.Description</p>
+                        <div class="small text-secondary"><i class="bi bi-building"></i> Tòa @item.Building - Tầng @item.Floor</div>
+                    </div>
+                    <div class="card-footer bg-white border-0 pt-0">
+                        <a asp-controller="Items" asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm w-100">Xem chi tiết</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

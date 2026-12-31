@@ -1,4 +1,9 @@
-﻿<!DOCTYPE html>
+﻿@inject LostAndFoundCampus3D.Data.AppDbContext Db
+@{
+    int? currentUid = Context.Session.GetInt32("UserId") ?? 1;
+    int unreadCount = Db.Notifications.Count(n => n.UserId == currentUid && !n.IsRead);
+}
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="utf-8" />
@@ -46,10 +51,10 @@
                         <li class="nav-item">
                             <a class="nav-link position-relative" asp-controller="Notifications" asp-action="Index">
                                 <i class="bi bi-bell-fill fs-5"></i>
-                                @if (ViewBag.UnreadCount != null && (int)ViewBag.UnreadCount > 0)
+                                @if (unreadCount > 0)
                                 {
                                     <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                                        @ViewBag.UnreadCount
+                                        @unreadCount
                                     </span>
                                 }
                             </a>
